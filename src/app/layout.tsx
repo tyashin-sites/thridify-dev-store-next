@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
+import { BrandKitStyle } from '@/components/BrandKitStyle';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { siteConfig } from '@/lib/site';
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <head>
         <link rel="stylesheet" href="/brand-kit.css" />
+        <BrandKitStyle />
       </head>
       <body className="min-h-screen bg-background text-foreground">
         <Header />
