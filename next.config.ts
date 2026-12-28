@@ -5,7 +5,15 @@ const PROJECT_SLUG = 'thridifydev-website-mt9w4dmf';
 const SITES_HOST = `https://${PROJECT_SLUG}.sites.tyashin.com`;
 
 const nextConfig = {
-  images: { remotePatterns: [{ protocol: 'https' as const, hostname: '**' }] },
+  images: {
+    remotePatterns: [
+      // Exact hosts only, never '**': with a wildcard /_next/image fetches and
+      // re-serves ANY https image from this domain (open proxy; VAPT 2026-10-27).
+      { protocol: 'https' as const, hostname: 'website-api.tyashin.com' },
+      { protocol: 'https' as const, hostname: '*.tyashin.com' },
+      { protocol: 'https' as const, hostname: '*.thridify.com' },
+    ],
+  },
   typescript: { ignoreBuildErrors: true },
   env: {
     NEXT_PUBLIC_TYASHIN_API_KEY: process.env.TYASHIN_API_KEY || 'ak_a8CdSleuHevXEhKQveUQwWCNRgenlq4O',
